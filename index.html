@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>友商硬件产品视频与软件栈视频体系图</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --panel: rgba(255, 255, 255, 0.82);
+      --panel-strong: #ffffff;
+      --ink: #151515;
+      --muted: #72706a;
+      --line: rgba(20, 20, 20, 0.1);
+      --orange: #ff7a1a;
+      --blue: #2f73ff;
+      --green: #10a779;
+      --purple: #7c5cff;
+      --rose: #f06b82;
+      --shadow: 0 22px 70px rgba(38, 35, 30, 0.12);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+        "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(255, 196, 128, 0.3), transparent 28%),
+        radial-gradient(circle at 78% 4%, rgba(120, 181, 255, 0.32), transparent 26%),
+        linear-gradient(135deg, #fbfaf7 0%, var(--bg) 52%, #eeece7 100%);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1480px, calc(100vw - 48px));
+      margin: 0 auto;
+      padding: 34px 0 72px;
+    }
+
+    .hero {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .glass {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .hero-main {
+      padding: 54px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -120px;
+      width: 330px;
+      height: 330px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, rgba(255, 122, 26, 0.82), rgba(255, 177, 91, 0.16));
+      transform: rotate(16deg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0;
+      font-size: 14px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 6px rgba(255, 122, 26, 0.12);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 34px 0 18px;
+      font-size: clamp(48px, 6vw, 92px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: #55524d;
+      font-size: 21px;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 42px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      color: #302e2a;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(28, 25, 21, 0.08);
+    }
+
+    .hero-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .metric-board {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .metric {
+      min-height: 176px;
+      padding: 28px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.52));
+      border: 1px solid rgba(20, 20, 20, 0.06);
+    }
+
+    .metric b {
+      display: block;
+      font-size: 54px;
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: 0;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .summary-card {
+      padding: 34px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .summary-card h2,
+    .section-title h2 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .summary-item {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(20, 20, 20, 0.06);
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    .summary-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 28px 0 20px;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      padding: 10px;
+      border-radius: 999px;
+      width: fit-content;
+      max-width: 100%;
+      background: rgba(250, 249, 245, 0.74);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .nav a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #4e4b45;
+      font-size: 13px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      background: #111;
+      color: white;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 62px 0 20px;
+    }
+
+    .section-title p {
+      margin: 0;
+      max-width: 600px;
+      color: var(--muted);
+      font-weight: 650;
+      text-align: right;
+    }
+
+    .competitor {
+      margin-bottom: 24px;
+      padding: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .competitor::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 7px;
+      background: linear-gradient(90deg, var(--accent), rgba(255, 255, 255, 0));
+    }
+
+    .comp-head {
+      display: grid;
+      grid-template-columns: 220px 1fr 190px;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 950;
+      font-size: 20px;
+      background: linear-gradient(145deg, var(--accent), rgba(255, 255, 255, 0.28));
+      box-shadow: 0 16px 28px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .brand h3 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .tier {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+
+    .comp-insight {
+      color: #4f4c47;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .status {
+      justify-self: end;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      color: #3b3832;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .arch-lane {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(20, 20, 20, 0.06);
+    }
+
+    .arch-lane h4 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #292724;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, white);
+      color: color-mix(in srgb, var(--accent) 62%, #111);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .link-panel {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(20, 20, 20, 0.06);
+    }
+
+    .link-panel h4 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 19px;
+    }
+
+    .mini-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .link-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .resource {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(246, 244, 239, 0.8);
+      border: 1px solid rgba(20, 20, 20, 0.05);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .resource:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(35, 31, 26, 0.08);
+    }
+
+    .resource strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .resource small {
+      display: block;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 86px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, white);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .takeaway {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, white), rgba(255, 255, 255, 0.72));
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      color: #3f3b35;
+      font-weight: 750;
+    }
+
+    .decision {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .decision-card {
+      padding: 28px;
+      border-radius: 28px;
+      background: var(--panel-strong);
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 18px 48px rgba(35, 31, 26, 0.08);
+    }
+
+    .decision-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .decision-card h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+
+    .decision-card p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .matrix-card {
+      padding: 26px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 16px 44px rgba(35, 31, 26, 0.08);
+    }
+
+    .matrix-card h3 {
+      margin: 0 0 16px;
+      font-size: 24px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: #3a3732;
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    td {
+      color: #5d5952;
+      font-weight: 650;
+    }
+
+    .footer {
+      margin-top: 58px;
+      padding: 24px;
+      border-radius: 24px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        width: min(100vw - 28px, 780px);
+      }
+
+      .hero,
+      .architecture,
+      .link-grid,
+      .decision,
+      .matrix {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        padding: 34px;
+      }
+
+      .metric-board,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .comp-head {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        justify-self: start;
+      }
+
+      .section-title {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .section-title p {
+        text-align: left;
+      }
+
+      .nav {
+        position: static;
+        border-radius: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .glass,
+      .competitor,
+      .decision-card,
+      .matrix-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-main glass">
+        <div class="eyebrow"><span class="dot"></span> 竞品视频体系重做版 · 硬件产品线 + 软件栈线</div>
+        <h1>友商硬件产品视频与软件栈视频体系图</h1>
+        <p class="lead">本页只聚焦最关键的产品系列视频：一条线看芯片、GPU、加速卡、服务器、集群、超节点；另一条线看 CUDA、ROCm、oneAPI、MUSA、CANN、BIRENSUPA 等软件栈与开发者视频。</p>
+        <div class="hero-actions">
+          <a class="pill" href="#tier1">Tier 1 · NVIDIA</a>
+          <a class="pill" href="#tier2">Tier 2 · AMD / Intel</a>
+          <a class="pill" href="#tier3">Tier 3 · 国内头部芯片厂商</a>
+          <a class="pill" href="#sunrise">曦望结论</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="metric-board glass">
+          <div class="metric"><b>7</b><span>友商覆盖</span></div>
+          <div class="metric"><b>2</b><span>核心视频线</span></div>
+          <div class="metric"><b>40+</b><span>官方入口/视频入口</span></div>
+          <div class="metric"><b>1</b><span>曦望可落地体系</span></div>
+        </div>
+        <div class="summary-card glass">
+          <h2>链接口径</h2>
+          <div class="summary-grid">
+            <div class="summary-item"><strong>单条视频</strong><p>可直接打开的视频链接。</p></div>
+            <div class="summary-item"><strong>频道搜索入口</strong><p>官方频道内产品或软件栈关键词搜索。</p></div>
+            <div class="summary-item"><strong>官网视频/课程</strong><p>官网承载视频、课程、训练的页面。</p></div>
+            <div class="summary-item"><strong>未稳定找到</strong><p>公开平台暂无稳定官方视频入口。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="页面导航">
+      <a href="#nvidia">NVIDIA</a>
+      <a href="#amd">AMD</a>
+      <a href="#intel">Intel</a>
+      <a href="#mthreads">摩尔线程</a>
+      <a href="#ascend">华为昇腾</a>
+      <a href="#biren">壁仞</a>
+      <a href="#metax">沐曦</a>
+      <a href="#sunrise">曦望建议</a>
+    </nav>
+
+    <section id="tier1">
+      <div class="section-title">
+        <h2>Tier 1</h2>
+        <p>全球头部视频体系最完整，重点不是单点视频，而是“产品发布、官网视频中心、开发者课程、技术大会”的连续资产库。</p>
+      </div>
+      <div id="nvidia" class="competitor glass" style="--accent:#76b900">
+        <div class="comp-head">
+          <div class="brand"><div class="brand-mark">NV</div><div><div class="tier">Tier 1</div><h3>NVIDIA</h3></div></div>
+          <div class="comp-insight">硬件讲 Blackwell 平台 / AI Factory，软件讲 CUDA + Developer + DLI + GTC session，形成完整技术内容库。</div>
+          <div class="status">公开视频体系成熟</div>
+        </div>
+        <div class="architecture">
+          <div class="arch-lane"><h4>硬件产品系列视频</h4><div class="chips"><span class="chip">Blackwell / GB200 / GB300</span><span class="chip">DGX / HGX / RTX PRO</span><span class="chip">GTC Keynote / On-Demand</span></div></div>
+          <div class="arch-lane"><h4>软件栈 / 开发者视频</h4><div class="chips"><span class="chip">CUDA</span><span class="chip">NVIDIA Developer</span><span class="chip">DLI / AI Enterprise / CUDA-X</span></div></div>
+        </div>
+        <div class="link-grid">
+          <div class="link-panel"><h4><span class="mini-dot"></span>硬件产品系列视频</h4><div class="link-list">
+            <a class="resource" href="https://www.youtube.com/@NVIDIA/search?query=Blackwell" target="_blank" rel="noopener"><span><strong>Blackwell / 产品架构公开视频</strong><small>用于持续查找 Blackwell、GB200、GB300、RTX Blackwell 等官方视频。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.youtube.com/@NVIDIA/search?query=GB200" target="_blank" rel="noopener"><span><strong>GB200 / AI Factory / 数据中心产品</strong><small>适合作为曦望“服务器 / 超节点 / AI Factory”视频对标。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.nvidia.com/en-us/on-demand/search/?q=Blackwell" target="_blank" rel="noopener"><span><strong>NVIDIA On-Demand：Blackwell / GTC Session</strong><small>On-Demand 是 NVIDIA 最体系化的视频资产库。</small></span><em class="tag">视频中心</em></a>
+            <a class="resource" href="https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/" target="_blank" rel="noopener"><span><strong>Blackwell 架构页</strong><small>非单条视频，但适合作为产品视频脚本与页面嵌入视频参考。</small></span><em class="tag">产品入口</em></a>
+          </div></div>
+          <div class="link-panel"><h4><span class="mini-dot"></span>软件栈 / 开发者视频</h4><div class="link-list">
+            <a class="resource" href="https://www.youtube.com/@NVIDIADeveloper/search?query=CUDA" target="_blank" rel="noopener"><span><strong>CUDA 官方频道视频</strong><small>用于查 CUDA 教程、CUDA 加速、CUDA Toolkit 视频。</small></span><em class="tag">开发者频道</em></a>
+            <a class="resource" href="https://www.nvidia.com/en-us/on-demand/search/?q=CUDA" target="_blank" rel="noopener"><span><strong>CUDA On-Demand 视频</strong><small>适合查 GTC session / 技术演讲。</small></span><em class="tag">视频中心</em></a>
+            <a class="resource" href="https://developer.nvidia.com/cuda" target="_blank" rel="noopener"><span><strong>CUDA 官网</strong><small>CUDA 是 NVIDIA 软件生态核心。</small></span><em class="tag">软件栈</em></a>
+            <a class="resource" href="https://developer.nvidia.com/" target="_blank" rel="noopener"><span><strong>NVIDIA Developer</strong><small>对标曦望 SIRE 开发者生态入口。</small></span><em class="tag">开发者入口</em></a>
+          </div></div>
+        </div>
+        <div class="takeaway">对曦望的启发：S3 / 超节点 / SIRE 应放在同一个产品视频体系中，而不是拆成互不关联的硬件视频和技术视频。</div>
+      </div>
+    </section>
+
+    <section id="tier2">
+      <div class="section-title">
+        <h2>Tier 2</h2>
+        <p>AMD 和 Intel 都采用“双线并行”：硬件产品线承接产品认知，软件栈线承接开发者和生态信任。</p>
+      </div>
+
+      <div id="amd" class="competitor glass" style="--accent:#e53935">
+        <div class="comp-head">
+          <div class="brand"><div class="brand-mark">AMD</div><div><div class="tier">Tier 2</div><h3>AMD</h3></div></div>
+          <div class="comp-insight">最佳对标方式是 Instinct 硬件产品线 + ROCm/HIP 软件栈线并行建设。</div>
+          <div class="status">硬件/软件双线清晰</div>
+        </div>
+        <div class="architecture">
+          <div class="arch-lane"><h4>硬件产品系列视频</h4><div class="chips"><span class="chip">Instinct MI300 / MI350</span><span class="chip">AI Solutions / HPC</span><span class="chip">Data Center</span></div></div>
+          <div class="arch-lane"><h4>软件栈 / 开发者视频</h4><div class="chips"><span class="chip">ROCm</span><span class="chip">HIP / ROCm Docs</span><span class="chip">AMD DevCentral</span></div></div>
+        </div>
+        <div class="link-grid">
+          <div class="link-panel"><h4><span class="mini-dot"></span>硬件产品系列视频</h4><div class="link-list">
+            <a class="resource" href="https://www.youtube.com/user/AMD/search?query=Instinct" target="_blank" rel="noopener"><span><strong>AMD Instinct 官方视频</strong><small>用于查 Instinct GPU、AI accelerator 产品视频。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.youtube.com/user/AMD/search?query=MI300" target="_blank" rel="noopener"><span><strong>MI300 / MI350 产品视频</strong><small>对标曦望硬件产品系列视频。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.amd.com/en/solutions/ai.html" target="_blank" rel="noopener"><span><strong>AMD AI Solutions</strong><small>常用于承接 AI 产品视频与方案内容。</small></span><em class="tag">解决方案</em></a>
+            <a class="resource" href="https://www.amd.com/en/products/accelerators/instinct.html" target="_blank" rel="noopener"><span><strong>AMD Instinct 产品线</strong><small>硬件产品系列主入口。</small></span><em class="tag">产品入口</em></a>
+          </div></div>
+          <div class="link-panel"><h4><span class="mini-dot"></span>软件栈 / 开发者视频</h4><div class="link-list">
+            <a class="resource" href="https://www.youtube.com/@AMDDevCentral/search?query=ROCm" target="_blank" rel="noopener"><span><strong>ROCm 官方开发者视频</strong><small>ROCm 视频最应优先从 AMD DevCentral 查找。</small></span><em class="tag">开发者频道</em></a>
+            <a class="resource" href="https://www.youtube.com/@AMDDevCentral/search?query=HIP" target="_blank" rel="noopener"><span><strong>HIP / ROCm 编程</strong><small>适合对标 SIRE/CUDA 兼容类教学视频。</small></span><em class="tag">开发者频道</em></a>
+            <a class="resource" href="https://www.amd.com/en/products/software/rocm.html" target="_blank" rel="noopener"><span><strong>ROCm 官网</strong><small>ROCm 是 AMD 对标 CUDA 的软件栈。</small></span><em class="tag">软件栈</em></a>
+            <a class="resource" href="https://rocm.docs.amd.com/" target="_blank" rel="noopener"><span><strong>ROCm 文档</strong><small>用于支撑技术解释视频和开发者课程。</small></span><em class="tag">文档入口</em></a>
+          </div></div>
+        </div>
+        <div class="takeaway">对曦望的启发：应建立“S3 硬件产品视频 + SIRE 软件栈视频”的组合，让硬件价值和生态价值相互背书。</div>
+      </div>
+
+      <div id="intel" class="competitor glass" style="--accent:#1677ff">
+        <div class="comp-head">
+          <div class="brand"><div class="brand-mark">IN</div><div><div class="tier">Tier 2</div><h3>Intel</h3></div></div>
+          <div class="comp-insight">软件栈内容偏开发者工具、推理部署和技术解释，可直接对标 SIRE 的工具链与部署场景。</div>
+          <div class="status">开发者解释强</div>
+        </div>
+        <div class="architecture">
+          <div class="arch-lane"><h4>硬件产品系列视频</h4><div class="chips"><span class="chip">Gaudi AI Accelerator</span><span class="chip">Xeon / Data Center GPU</span><span class="chip">Vision / Computex</span></div></div>
+          <div class="arch-lane"><h4>软件栈 / 开发者视频</h4><div class="chips"><span class="chip">oneAPI</span><span class="chip">OpenVINO</span><span class="chip">Intel Developer / Tech 101</span></div></div>
+        </div>
+        <div class="link-grid">
+          <div class="link-panel"><h4><span class="mini-dot"></span>硬件产品系列视频</h4><div class="link-list">
+            <a class="resource" href="https://www.youtube.com/@Intel/search?query=Gaudi" target="_blank" rel="noopener"><span><strong>Gaudi 产品视频</strong><small>用于查 Gaudi 2 / Gaudi 3 AI accelerator 视频。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.youtube.com/@Intel/search?query=Xeon%20AI" target="_blank" rel="noopener"><span><strong>Xeon / Data Center 产品视频</strong><small>对标硬件产品系列视频。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.intel.com/content/www/us/en/events/on-event-series/vision.html" target="_blank" rel="noopener"><span><strong>Intel Vision 回放</strong><small>Intel 产品发布和活动回放的体系入口。</small></span><em class="tag">活动视频</em></a>
+            <a class="resource" href="https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi.html" target="_blank" rel="noopener"><span><strong>Gaudi 产品页</strong><small>产品页可作为视频脚本和官网嵌入参考。</small></span><em class="tag">产品入口</em></a>
+          </div></div>
+          <div class="link-panel"><h4><span class="mini-dot"></span>软件栈 / 开发者视频</h4><div class="link-list">
+            <a class="resource" href="https://www.youtube.com/@Intel/search?query=oneAPI" target="_blank" rel="noopener"><span><strong>oneAPI 视频</strong><small>oneAPI 是 Intel 对标 CUDA/ROCm 的统一编程模型。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.youtube.com/@Intel/search?query=OpenVINO" target="_blank" rel="noopener"><span><strong>OpenVINO 视频</strong><small>对标推理优化、模型部署类软件栈视频。</small></span><em class="tag">官方搜索</em></a>
+            <a class="resource" href="https://www.intel.com/content/www/us/en/developer/overview.html" target="_blank" rel="noopener"><span><strong>Intel Developer</strong><small>承接 oneAPI、OpenVINO、工具链等内容。</small></span><em class="tag">开发者入口</em></a>
+            <a class="resource" href="https://newsroom.intel.com/tag/tech-101" target="_blank" rel="noopener"><span><strong>Tech 101</strong><small>适合参考技术解释短视频表达方式。</small></span><em class="tag">技术解释</em></a>
+          </div></div>
+        </div>
+        <div class="takeaway">对曦望的启发：SIRE 视频不应只讲平台口号，要拆成 CUDA 兼容、模型适配、MaaS、推理部署、开发者 Demo。</div>
+      </div>
+    </section>
+
+    <section id="tier3">
+      <div class="section-title">
+        <h2>Tier 3</h2>
+        <p>国内头部芯片厂商公开内容分化明显。摩尔线程、昇腾更接近“硬件 + 软件栈 + 开发者”体系，壁仞和沐曦可作为视频化不足的反向参照。</p>
+      </div>
+
+      <div id="mthreads" class="competitor glass" style="--accent:#ff8a00">
+        <div class="comp-head">
+          <div class="brand"><div class="brand-mark">MT</div><div><div class="tier">Tier 3</div><h3>摩尔线程</h3></div></div>
+          <div class="comp-insight">“硬件产品 + MUSA + 摩尔学院/开发者社区”与曦望“S3 + SIRE + 开发者教程”最接近。</div>
+          <div class="status">国产对标重点</div>
+        </div>
+        <div class="architecture">
+          <div class="arch-lane"><h4>硬件产品系列视频</h4><div class="chips"><span class="chip">MTT S5000 / S4000 / S80</span><span class="chip">GPU / 显卡 / 智算加速卡</span></div></div>
+          <div class="arch-lane"><h4>软件栈 / 开发者视频</h4><div class="chips"><span class="chip">MUSA</span><span class="chip">摩尔学院</span><span class="chip">开发者社区 / 技术博客</span></div></div>
+        </div>
+        <div class="link-grid">
+          <div class="link-panel"><h4><span class="mini-dot"></span>硬件产品系列视频</h4><div class="link-list">
+            <a class="resource" href="https://space.bilibili.com/381875112/search/video?keyword=S5000" target="_blank" rel="noopener"><span><strong>官方 B站：S5000 搜索</strong><small>用于查 S5000 产品/发布视频。</small></span><em class="tag">B站搜索</em></a>
+            <a class="resource" href="https://space.bilibili.com/381875112/search/video?keyword=S4000" target="_blank" rel="noopener"><span><strong>官方 B站：S4000 搜索</strong><small>用于查 S4000 产品/发布视频。</small></span><em class="tag">B站搜索</em></a>
+            <a class="resource" href="https://space.bilibili.com/381875112/search/video?keyword=MTT" target="_blank" rel="noopener"><span><strong>官方 B站：MTT 搜索</strong><small>覆盖 MTT 系列产品视频。</small></span><em class="tag">B站搜索</em></a>
+            <a class="resource" href="https://www.mthreads.com/product/S5000" target="_blank" rel="noopener"><span><strong>S5000 产品页</strong><small>硬件产品页。</small></span><em class="tag">产品入口</em></a>
+            <a class="resource" href="https://www.mthreads.com/product/S4000" target="_blank" rel="noopener"><span><strong>S4000 产品页</strong><small>硬件产品页。</small></span><em class="tag">产品入口</em></a>
+            <a class="resource" href="https://www.mthreads.com/product/S80" target="_blank" rel="noopener"><span><strong>S80 产品页</strong><small>硬件产品页。</small></span><em class="tag">产品入口</em></a>
+          </div></div>
+          <div class="link-panel"><h4><span class="mini-dot"></span>软件栈 / 开发者视频</h4><div class="link-list">
+            <a class="resource" href="https://space.bilibili.com/381875112/search/video?keyword=MUSA" target="_blank" rel="noopener"><span><strong>官方 B站：MUSA 搜索</strong><small>MUSA 是摩尔线程对标 CUDA 的核心软件栈。</small></span><em class="tag">B站搜索</em></a>
+            <a class="resource" href="https://academy.mthreads.com/" target="_blank" rel="noopener"><span><strong>摩尔学院</strong><small>用于承接软件栈教学和开发者内容。</small></span><em class="tag">课程入口</em></a>
+            <a class="resource" href="https://developer.mthreads.com/" target="_blank" rel="noopener"><span><strong>开发者社区</strong><small>软件生态与开发者资料入口。</small></span><em class="tag">开发者入口</em></a>
+            <a class="resource" href="https://blog.mthreads.com/" target="_blank" rel="noopener"><span><strong>技术博客</strong><small>可作为技术解释视频的文字/脚本来源。</small></span><em class="tag">技术内容</em></a>
+          </div></div>
+        </div>
+        <div class="takeaway">对曦望的启发：SIRE 命名、功能、迁移适配、开发者 Demo 应做成连续视频栏目，而不只是一条介绍片。</div>
+      </div>
+
+      <div id="ascend" class="competitor glass" style="--accent:#d71920">
+        <div class="comp-head">
+          <div class="brand"><div class="brand-mark">AS</div><div><div class="tier">Tier 3</div><h3>华为昇腾</h3></div></div>
+          <div class="comp-insight">最值得参考的是开发者训练体系，把 CANN、课程、训练营和活动连接在一起。</div>
+          <div class="status">训练体系成熟</div>
+        </div>
+        <div class="architecture">
+          <div class="arch-lane"><h4>硬件产品系列视频</h4><div class="chips"><span class="chip">Atlas 900 A3 / Atlas 300V</span><span class="chip">昇腾 AI 处理器 / 集群</span></div></div>
+          <div class="arch-lane"><h4>软件栈 / 开发者视频</h4><div class="chips"><span class="chip">CANN</span><span class="chip">MindSpore / ModelArts</span><span class="chip">开发者训练 / 课程 / 活动</span></div></div>
+        </div>
+        <div class="link-grid">
+          <div class="link-panel"><h4><span class="mini-dot"></span>硬件产品系列视频</h4><div class="link-list">
+            <a class="resource" href="https://www.hiascend.com/hardware/cluster" target="_blank" rel="noopener"><span><strong>Atlas 900 A3</strong><small>集群产品入口，适合对标曦望超节点/集群视频。</small></span><em class="tag">产品入口</em></a>
+            <a class="resource" href="https://www.hiascend.com/hardware/accelerator-card?tag=300V" target="_blank" rel="noopener"><span><strong>Atlas 300V</strong><small>加速卡产品入口。</small></span><em class="tag">产品入口</em></a>
+            <a class="resource" href="https://www.hiascend.com/activities/news" target="_blank" rel="noopener"><span><strong>昇腾活动/新闻</strong><small>可用于查找硬件发布与活动视频。</small></span><em class="tag">活动入口</em></a>
+          </div></div>
+          <div class="link-panel"><h4><span class="mini-dot"></span>软件栈 / 开发者视频</h4><div class="link-list">
+            <a class="resource" href="https://www.hiascend.com/developer" target="_blank" rel="noopener"><span><strong>昇腾开发者</strong><small>承接 CANN、推理开发、模型适配等内容。</small></span><em class="tag">开发者入口</em></a>
+            <a class="resource" href="https://www.hiascend.com/developer/training" target="_blank" rel="noopener"><span><strong>开发者训练</strong><small>最适合对标曦望 SIRE 开发者视频体系。</small></span><em class="tag">课程入口</em></a>
+            <a class="resource" href="https://www.hiascend.com/developer/courses/detail/2004093014389059585" target="_blank" rel="noopener"><span><strong>课程示例</strong><small>可作为“软件栈课程视频”参考。</small></span><em class="tag">单个课程</em></a>
+            <a class="resource" href="https://www.hiascend.com/developer/activities/cann20261" target="_blank" rel="noopener"><span><strong>CANN 训练营</strong><small>CANN 软件栈推广与训练入口。</small></span><em class="tag">训练营</em></a>
+            <a class="resource" href="https://www.hiascend.com/developer/AAIC2026" target="_blank" rel="noopener"><span><strong>AAIC 2026</strong><small>大会/生态活动入口。</small></span><em class="tag">活动入口</em></a>
+          </div></div>
+        </div>
+        <div class="takeaway">对曦望的启发：SIRE 应建立“基础认知视频 + 迁移适配课程 + Demo 教程 + 技术研讨会回放”的结构。</div>
+      </div>
+
+      <div id="biren" class="competitor glass" style="--accent:#7c5cff">
+        <div class="comp-head">
+          <div class="brand"><div class="brand-mark">BR</div><div><div class="tier">Tier 3</div><h3>壁仞</h3></div></div>
+          <div class="comp-insight">硬件产品页和软件生态页具备基础入口，但公开视频入口不足，体现出视频化表达机会。</div>
+          <div class="status">视频入口不足</div>
+        </div>
+        <div class="architecture">
+          <div class="arch-lane"><h4>硬件产品入口</h4><div class="chips"><span class="chip">壁砺 166L / 166M / 106M</span></div></div>
+          <div class="arch-lane"><h4>软件生态入口</h4><div class="chips"><span class="chip">BIRENSUPA</span><span class="chip">开发者中心</span><span class="chip">公开视频入口不足</span></div></div>
+        </div>
+        <div class="link-grid">
+          <div class="link-panel"><h4><span class="mini-dot"></span>硬件产品系列视频</h4><div class="link-list">
+            <a class="resource" href="https://www.birentech.com/product/hardware/166l/" target="_blank" rel="noopener"><span><strong>壁砺 166L</strong><small>未稳定搜索到官方单条产品视频。</small></span><em class="tag">产品入口</em></a>
+            <a class="resource" href="https://www.birentech.com/product/hardware/166m/" target="_blank" rel="noopener"><span><strong>壁砺 166M</strong><small>未稳定搜索到官方单条产品视频。</small></span><em class="tag">产品入口</em></a>
+            <a class="resource" href="https://www.birentech.com/product/hardware/106m/" target="_blank" rel="noopener"><span><strong>壁砺 106M</strong><small>未稳定搜索到官方单条产品视频。</small></span><em class="tag">产品入口</em></a>
+          </div></div>
+          <div class="link-panel"><h4><span class="mini-dot"></span>软件栈 / 开发者视频</h4><div class="link-list">
+            <a class="resource" href="https://www.birentech.com/product/software/birensupa/" target="_blank" rel="noopener"><span><strong>BIRENSUPA</strong><small>类似软件栈/平台入口，但未稳定搜索到官方视频。</small></span><em class="tag">软件生态</em></a>
+            <a class="resource" href="https://developer.birentech.com/" target="_blank" rel="noopener"><span><strong>开发者中心</strong><small>未稳定搜索到公开视频课程体系。</small></span><em class="tag">开发者入口</em></a>
+          </div></div>
+        </div>
+        <div class="takeaway">对曦望的启发：如果硬件产品页、软件生态页没有视频化，外部理解成本会更高。曦望应把 SIRE 和硬件产品线尽早视频化。</div>
+      </div>
+
+      <div id="metax" class="competitor glass" style="--accent:#10a779">
+        <div class="comp-head">
+          <div class="brand"><div class="brand-mark">MX</div><div><div class="tier">Tier 3</div><h3>沐曦</h3></div></div>
+          <div class="comp-insight">公开视频体系暂不稳定，适合作为曦望建立清晰公开内容优势的反向参照。</div>
+          <div class="status">待人工核验</div>
+        </div>
+        <div class="architecture">
+          <div class="arch-lane"><h4>硬件产品系列视频</h4><div class="chips"><span class="chip">官网产品/品牌入口</span></div></div>
+          <div class="arch-lane"><h4>软件栈 / 开发者视频</h4><div class="chips"><span class="chip">软件生态入口待核验</span><span class="chip">官方公开视频体系待补</span></div></div>
+        </div>
+        <div class="link-grid">
+          <div class="link-panel"><h4><span class="mini-dot"></span>硬件产品系列视频</h4><div class="link-list">
+            <a class="resource" href="https://www.metax-tech.com/" target="_blank" rel="noopener"><span><strong>沐曦官网</strong><small>访问可能触发验证，未稳定抽取官方产品视频。</small></span><em class="tag">官网入口</em></a>
+          </div></div>
+          <div class="link-panel"><h4><span class="mini-dot"></span>软件栈 / 开发者视频</h4><div class="link-list">
+            <div class="resource"><span><strong>软件栈/开发者视频</strong><small>未在公开平台搜索到稳定官方入口，需后续人工核验官网、公众号、B站或视频号。</small></span><em class="tag">未找到</em></div>
+          </div></div>
+        </div>
+        <div class="takeaway">对曦望的启发：若曦望能建立清晰的“硬件产品视频 + SIRE 软件栈视频”，会比多数国内厂商更容易形成公开内容优势。</div>
+      </div>
+    </section>
+
+    <section id="sunrise">
+      <div class="section-title">
+        <h2>直接用于曦望规划的结论</h2>
+        <p>友商共同指向一个判断：产品系列视频不能只拍硬件，也不能只拍软件，需要用统一叙事把“硬件能力”和“开发者生态”绑在一起。</p>
+      </div>
+
+      <div class="decision">
+        <div class="decision-card"><b>优先级 01</b><h3>先做硬件产品系列视频</h3><p>芯片、板卡、服务器、超节点、S3 发布，建立产品可信度和销售可复用素材。</p></div>
+        <div class="decision-card"><b>优先级 02</b><h3>同步做 SIRE 软件栈视频</h3><p>SIRE 是曦望与硬件产品绑定的核心认知资产，必须形成基础认知、迁移适配、Demo 教程。</p></div>
+        <div class="decision-card"><b>优先级 03</b><h3>统一软硬一体叙事</h3><p>让官网、展厅、销售、发布会复用同一套视频资产，而不是重复生产一次性物料。</p></div>
+      </div>
+
+      <div class="matrix">
+        <div class="matrix-card">
+          <h3>友商硬件视频对标重点</h3>
+          <table>
+            <thead><tr><th>对标对象</th><th>曦望可学习点</th></tr></thead>
+            <tbody>
+              <tr><td>NVIDIA Blackwell / GB200</td><td>不只讲芯片参数，而是讲 AI Factory、系统架构、集群价值。</td></tr>
+              <tr><td>AMD Instinct</td><td>将加速器产品和 AI/HPC 解决方案绑定表达。</td></tr>
+              <tr><td>Intel Gaudi / Xeon</td><td>通过产品发布、活动回放、Newsroom 解释技术更新。</td></tr>
+              <tr><td>摩尔线程 MTT 系列</td><td>国产 GPU 可用 B站/社媒承接产品发布和演示视频。</td></tr>
+              <tr><td>昇腾 Atlas</td><td>集群、加速卡、开发者生态一体化承接。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-card">
+          <h3>友商软件栈视频对标重点</h3>
+          <table>
+            <thead><tr><th>软件栈</th><th>曦望对应内容</th></tr></thead>
+            <tbody>
+              <tr><td>NVIDIA CUDA</td><td>SIRE 基础认知、CUDA 兼容、迁移适配。</td></tr>
+              <tr><td>AMD ROCm / HIP</td><td>SIRE 软件栈、开发者 Demo、模型适配。</td></tr>
+              <tr><td>Intel oneAPI / OpenVINO</td><td>SIRE 推理部署、MaaS、工具链解释。</td></tr>
+              <tr><td>摩尔线程 MUSA</td><td>SIRE 软件生态频道化。</td></tr>
+              <tr><td>昇腾 CANN / MindSpore</td><td>SIRE 课程、Workshop、技术研讨会切片。</td></tr>
+              <tr><td>壁仞 BIRENSUPA</td><td>可作为反向参考：要补足视频化表达。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer glass">友商硬件产品视频与软件栈视频链接重点版 · 可直接作为汇报附件或继续并入《曦望视频资产体系规划》</div>
+  </main>
+</body>
+</html>
